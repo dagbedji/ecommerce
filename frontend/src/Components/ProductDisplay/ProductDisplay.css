@@ -1,0 +1,230 @@
+.productdisplay {
+    display: flex;
+    gap: 50px;
+    margin: 50px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+.productdisplay-left {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+.productdisplay-img-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.productdisplay-img-list img {
+    height: 90px;
+    width: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #eaeaea;
+    transition: all 0.2s ease;
+}
+.productdisplay-img-list img:hover {
+    border-color: #ff4141;
+    transform: scale(1.05);
+}
+.productdisplay-main-img {
+    width: 500px;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+}
+.productdisplay-right {
+    flex:1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.productdisplay-right h1 {
+  color: #222;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.productdisplay-right-stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #777;
+}
+.productdisplay-right-stars img {
+  height: 18px;
+}
+.productdisplay-right-prices {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.productdisplay-right-price-old {
+  color: #999;
+  text-decoration: line-through;
+}
+.productdisplay-right-price-new {
+  color: #ff4141;
+  font-size: 26px;
+  font-weight: 700;
+}
+.productdisplay-right-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
+}
+.productdisplay-right-size h1 {
+  margin-top: 20px;
+  color: #444;
+  font-size: 18px;
+  font-weight: 600;
+}
+.productdisplay-right-sizes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.productdisplay-right-sizes button {
+    padding: 10px 20px;
+    background: #ff4141;
+    border: 1px solid #ff4141;
+    cursor: pointer;
+    color: #fff;
+    width: 60px;
+}
+
+/* This is what makes the click "stick" visually */
+.productdisplay-right-sizes button.active {
+    border-color: #ff4141;
+    background-color: #fff;
+    color: #ff4141;
+    font-weight: 600;
+}
+.productdisplay-right-sizes div {
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+}
+.productdisplay-right-sizes div:hover {
+  background-color: #ff4141;
+  color: #fff;
+  border-color: #ff4141;
+}
+button {
+  background-color: #ff4141;
+  color: #fff;
+  border: none;
+  padding: 14px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 200px;
+}
+button:hover {
+  background-color: #e63a3a;
+}
+.productdisplay-right-category {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+.productdisplay-right-category span {
+  font-weight: 600;
+  color: #333;
+}
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* For Tablets and smaller laptops */
+@media (max-width: 1024px) {
+    .productdisplay {
+        gap: 30px;
+        margin: 30px auto;
+    }
+
+    .productdisplay-main-img {
+        width: 100%; /* Allow image to scale down */
+        max-width: 400px;
+        height: auto;
+    }
+
+    .productdisplay-right h1 {
+        font-size: 26px;
+    }
+}
+
+/* For Mobile Devices */
+@media (max-width: 800px) {
+    .productdisplay {
+        flex-direction: column; /* Stack left (images) and right (info) */
+        align-items: center;
+        gap: 40px;
+    }
+
+    .productdisplay-left {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .productdisplay-main-img {
+        max-width: 100%; /* Image takes full container width */
+        height: auto;
+    }
+
+    .productdisplay-right {
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    /* Change image list from vertical to horizontal for better mobile use */
+    .productdisplay-img-list {
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .productdisplay-img-list img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .productdisplay-left {
+        flex-direction: column-reverse; /* Put main image on top, thumbnails below */
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .productdisplay-right h1 {
+        font-size: 22px;
+    }
+
+    .productdisplay-right-prices {
+        font-size: 18px;
+        gap: 10px;
+    }
+
+    .productdisplay-right-price-new {
+        font-size: 22px;
+    }
+
+    /* Make the Add to Cart button easier to tap on small screens */
+    .productdisplay-right button {
+        width: 100%;
+        height: 50px;
+    }
+
+    .productdisplay-right-sizes button {
+        width: 50px;
+        padding: 8px 10px;
+    }
+}

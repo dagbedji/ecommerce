@@ -1,0 +1,67 @@
+.popular {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    /* Use min-height so the container expands when items stack */
+    min-height: 50vh; 
+    padding: 50px 0px;
+}
+
+.popular h1 {
+    color: #171717;
+    font-size: clamp(30px, 5vw, 50px); /* Fluid typography */
+    font-weight: 600;
+    text-align: center;
+}
+
+.popular hr {
+    width: 160px;
+    height: 6px;
+    border-radius: 10px;
+    background: #252525;
+    border: none;
+}
+
+.popular-item {
+    margin-top: 50px;
+    display: grid;
+    /* This creates a responsive grid that automatically adjusts columns */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+    width: 70%;
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 1280px) {
+    .popular-item {
+        grid-template-columns: repeat(4, 1fr); /* 3 items per row on laptops */
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .popular {
+        padding: 30px 20px;
+    }
+    .popular-item {
+        grid-template-columns: repeat(2, 1fr); /* 2 items per row on tablets */
+        gap: 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .popular-item {
+        /* On very small phones, you can choose 1 or 2 items per row */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+    }
+    .popular h1 {
+        font-size: 24px;
+    }
+    .popular hr {
+        width: 100px;
+        height: 4px;
+    }
+}

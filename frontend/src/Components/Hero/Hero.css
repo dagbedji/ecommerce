@@ -1,0 +1,130 @@
+.hero {
+    height: 100vh;
+    background: linear-gradient(180deg, #fde1ff, #e1ffea22 60%);
+    display: flex;
+    overflow: hidden; /* Prevents unwanted scrolling from large images */
+}
+
+.hero-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding-left: 10%; /* Percentage-based padding is better for scaling */
+    line-height: 1.1;
+}
+
+.hero-left h2 {
+    color: #090909;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* Using clamp to make the font size fluid between 40px and 100px */
+.hero-left p {
+    color: #171717;
+    font-size: clamp(40px, 8vw, 100px); 
+    font-weight: 700;
+}
+
+.hero-hand-icon {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hero-hand-icon img {
+    width: clamp(40px, 10vw, 105px);
+}
+
+.hero-latest-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    width: 250px;
+    height: 60px;
+    border-radius: 75px;
+    margin-top: 30px;
+    background: #ff4141;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-latest-btn:active {
+    transform: scale(0.95);
+}
+
+.hero-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-right img {
+    width: 90%;
+    max-width: 500px;
+    height: auto;
+}
+
+/* --- Responsive Media Queries --- */
+
+@media (max-width: 1024px) {
+    .hero-left {
+        padding-left: 50px;
+    }
+    .hero-right img {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column; /* Stack vertically on mobile */
+        height: auto;
+        padding-top: 50px;
+        text-align: center;
+    }
+
+    .hero-left {
+        padding-left: 0;
+        align-items: center; /* Center text and button */
+        gap: 10px;
+    }
+
+    .hero-hand-icon {
+        justify-content: center;
+    }
+
+    .hero-latest-btn {
+        width: 200px;
+        height: 50px;
+        font-size: 16px;
+    }
+
+    .hero-right {
+        margin-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    .hero-right img {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-left h2 {
+        font-size: 18px;
+    }
+    .hero-left p {
+        font-size: 36px; /* Smaller text for tiny phones */
+    }
+    .hero-hand-icon img {
+        width: 35px;
+    }
+}

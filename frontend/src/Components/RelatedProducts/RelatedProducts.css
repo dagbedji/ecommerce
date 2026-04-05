@@ -1,0 +1,78 @@
+.relatedproducts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    /* Use min-height so the container grows as items stack vertically */
+    min-height: 70vh; 
+    padding: 20px;
+    margin-bottom: 50px;
+}
+
+.relatedproducts h1 {
+    color: #171717;
+    /* Fluid font size: min 30px, max 50px */
+    font-size: clamp(30px, 5vw, 50px); 
+    font-weight: 600;
+    text-align: center;
+}
+
+.relatedproducts hr {
+    width: 150px;
+    height: 6px;
+    border-radius: 10px;
+    background: #252525;
+    border: none;
+}
+
+.relatedproducts-item {
+    margin-top: 50px;
+    display: grid;
+    /* Creates 4 columns by default, but allows them to be flexible */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+@media (max-width: 1024px) {
+    .relatedproducts-item {
+        grid-template-columns: repeat(3, 1fr); /* 3 items on laptops */
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .relatedproducts {
+        margin-bottom: 30px;
+    }
+    
+    .relatedproducts-item {
+        grid-template-columns: repeat(2, 1fr); /* 2 items on tablets */
+        gap: 15px;
+    }
+
+    .relatedproducts h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .relatedproducts-item {
+        /* On small phones, 2 items usually look better than 1 big vertical list */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+        margin-top: 30px;
+    }
+
+    .relatedproducts h1 {
+        font-size: 24px;
+    }
+
+    .relatedproducts hr {
+        width: 100px;
+        height: 4px;
+    }
+}

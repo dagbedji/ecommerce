@@ -1,0 +1,116 @@
+.newsletter {
+    width: 85%; /* Increased from 65% for better mobile fit */
+    min-height: 20vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    padding: 40px 20px; /* Removed 140px fixed padding */
+    margin-bottom: 150px;
+    background: linear-gradient(180deg, #fde1ff 0%, #e1ffea22 60%);
+    gap: 30px;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.newsletter h1 {
+    color: #454545;
+    font-size: clamp(24px, 4.5vw, 55px); /* Fluid font size */
+    font-weight: 600;
+}
+
+.newsletter p {
+    color: #454545;
+    font-size: clamp(14px, 2vw, 20px);
+}
+
+/* The input container */
+.newsletter div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    width: 100%;
+    max-width: 730px; /* Use max-width instead of width */
+    height: 60px;
+    border-radius: 80px;
+    border: 1px solid #e3e3e3;
+    overflow: hidden; /* Keeps button corners matched to container */
+}
+
+.newsletter input {
+    flex: 1; /* Takes up remaining space */
+    padding-left: 30px;
+    border: none;
+    outline: none;
+    color: #616161;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    background: transparent;
+}
+
+.newsletter div button {
+    width: 210px;
+    height: 100%; /* Fill container height */
+    border-radius: 80px;
+    background: black;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 1024px) {
+    .newsletter {
+        width: 90%;
+        margin-bottom: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .newsletter {
+        width: 95%;
+        padding: 50px 15px;
+    }
+
+    .newsletter div {
+        /* Adjust container height for tablet/mobile */
+        height: 60px;
+        max-width: 500px;
+    }
+
+    .newsletter div button {
+        width: 150px;
+    }
+}
+
+@media (max-width: 550px) {
+    /* Stack the input and button for small phones */
+    .newsletter div {
+        flex-direction:row;
+        height: auto;
+        background: transparent;
+        border: none;
+        gap: 15px;
+    }
+
+    .newsletter input {
+        width: 50%;
+        height: 50px;
+        background: white;
+        border-radius: 80px;
+        border: 1px solid #e3e3e3;
+        padding-left: 20px;
+        margin-left: 0;
+    }
+
+    .newsletter div button {
+        font-size: 14px;
+        width: 30%;
+        height: 60px;
+    }
+}

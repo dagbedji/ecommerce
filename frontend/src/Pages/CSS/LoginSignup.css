@@ -1,0 +1,122 @@
+.loginsignup {
+    width: 100%;
+    min-height: 90vh; /* Changed from height to min-height for better scrolling */
+    background: #fce3fe;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    display: flex; /* Added flex to center the container easily */
+    align-items: center;
+}
+
+.loginsignup-container {
+    width: 90%; /* Fluid width */
+    max-width: 580px; /* Maximum size on desktop */
+    height: auto; /* Let content dictate height */
+    background: white;
+    margin: auto;
+    padding: 40px 60px;
+    box-sizing: border-box; /* Ensures padding doesn't add to width */
+}
+
+.loginsignup-container h1 {
+    margin: 10px 0px;
+    font-size: clamp(24px, 5vw, 32px); /* Responsive title size */
+}
+
+.loginsignup-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Reduced gap slightly for mobile */
+    margin-top: 30px;
+}
+
+.loginsignup-fields input {
+    height: 60px; /* Standardize touch target height */
+    width: 100%;
+    padding-left: 20px;
+    border: 1px solid #c9c9c9;
+    outline: none;
+    color: #5c5c5c;
+    font-size: 18px;
+    box-sizing: border-box;
+}
+
+.loginsignup-container button {
+    width: 100%; /* Important: Button should fill the container */
+    height: 60px;
+    color: white;
+    background: #ff4141;
+    margin-top: 30px;
+    border: none;
+    font-size: 20px; /* Slightly smaller font for better fit */
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.loginsignup-container button:active {
+    transform: scale(0.98);
+}
+
+.loginsignup-login {
+    margin-top: 20px;
+    color: #5c5c5c;
+    font-size: 16px; /* Scaled down */
+    font-weight: 500;
+}
+
+.loginsignup-login span {
+    color: #ff4141;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.loginsignup-agree {
+    display: flex;
+    align-items: flex-start; /* Better alignment for multi-line text */
+    margin-top: 25px;
+    gap: 15px;
+    color: #5c5c5c;
+    font-size: 14px; /* Scaled down */
+}
+
+.loginsignup-agree input {
+    margin-top: 5px; /* Aligns checkbox with the first line of text */
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 768px) {
+    .loginsignup {
+        padding-top: 40px;
+    }
+    
+    .loginsignup-container {
+        padding: 30px 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .loginsignup-container {
+        padding: 25px 20px;
+        width: 95%;
+    }
+
+    .loginsignup-container h1 {
+        font-size: 24px;
+    }
+
+    .loginsignup-fields {
+        gap: 15px;
+    }
+
+    .loginsignup-fields input {
+        height: 50px;
+        font-size: 16px;
+    }
+
+    .loginsignup-container button {
+        height: 50px;
+        font-size: 18px;
+    }
+}

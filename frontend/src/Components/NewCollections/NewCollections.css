@@ -1,0 +1,69 @@
+.newcollections {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 100px;
+    padding: 0 20px; /* Added padding to prevent edges touching on mobile */
+}
+
+.newcollections h1 {
+    color: #171717;
+    font-size: clamp(30px, 5vw, 50px); /* Makes the title fluid */
+    font-weight: 600;
+    text-align: center;
+}
+
+.newcollections hr {
+    width: 200px;
+    height: 6px;
+    border-radius: 10px;
+    background: #252525;
+    border: none;
+}
+
+.collections {
+    display: grid;
+    /* Uses repeat(4, 1fr) to ensure 4 columns on large screens */
+    grid-template-columns: repeat(4, 1fr); 
+    margin-top: 50px;
+    gap: 30px;
+    width: 70%;
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 1280px) {
+    .collections {
+        /* Keeping 4 columns but reducing gap for laptops */
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .newcollections {
+        margin-bottom: 60px;
+    }
+    .collections {
+        /* Switch to 2 items per row for tablets */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .collections {
+        /* 2 items per row for phones to keep it looking like a shop */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+        margin-top: 30px;
+    }
+    .newcollections h1 {
+        font-size: 24px;
+    }
+    .newcollections hr {
+        width: 100px;
+        height: 4px;
+    }
+}

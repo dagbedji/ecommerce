@@ -1,0 +1,118 @@
+.footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px; /* Reduced gap slightly for better flow */
+    padding-top: 50px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-logo p {
+    color: #383838;
+    font-size: clamp(30px, 5vw, 46px); /* Fluid font size */
+    font-weight: 700;
+}
+
+.footer-logo img {
+    width: clamp(50px, 8vw, 80px); /* Scale logo image */
+}
+.footer-social-icon img{
+        width: 22px;
+    }
+.footer-links {
+    display: flex;
+    list-style: none;
+    gap: 30px; /* Reduced from 50px */
+    color: #252525;
+    font-size: 18px;
+    padding: 0;
+    flex-wrap: wrap; /* Allows links to wrap to next line on mobile */
+    justify-content: center;
+}
+
+.footer-links li {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.footer-links li:hover {
+    color: #ff4141; /* Small UX touch */
+}
+
+.footer-social-icon {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-icons-container {
+    padding: 10px;
+    background: #fbfbfb;
+    border: 1px solid #ebebeb;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.footer-copyright {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 30px;
+    color: #1a1a1a;
+    font-size: 16px; /* Slightly smaller for copyright */
+    text-align: center;
+}
+
+.footer-copyright hr {
+    width: 80%;
+    border: none;
+    border-radius: 10px;
+    height: 2px;
+    background: #c7c7c7;
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 768px) {
+    .footer {
+        gap: 40px;
+    }
+    .footer-social-icon img{
+        width: 22px;
+    }
+    .footer-links {
+        gap: 20px;
+        padding: 0 20px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-logo {
+        gap: 10px;
+    }
+
+    .footer-links {
+        /* On very small screens, 2 rows of links looks better than 1 long line */
+        gap: 15px 25px; 
+        font-size: 15px;
+    }
+    .footer-social-icon img{
+        width: 22px;
+    }
+    .footer-copyright {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    .footer-copyright hr {
+        width: 90%;
+    }
+}

@@ -1,0 +1,115 @@
+.shop-category {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px; /* Reduced from 30px */
+  box-sizing: border-box;
+}
+
+/* Banner image responsiveness */
+.shopcategory-banner {
+  display: block;
+  width: 100%;
+  margin: 20px auto 40px auto;
+  border-radius: 10px;
+  /* Ensures the banner scales nicely without stretching */
+  height: auto; 
+}
+
+/* Sorting section */
+.shopcategory-indexSort {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap; /* Allows stacking on small screens */
+  gap: 15px;
+}
+
+.shopcategory-indexSort p {
+  font-size: 16px;
+  color: #333;
+}
+
+.shopcategory-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 40px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: #f9f9f9;
+  white-space: nowrap; /* Prevents "Sort by" from breaking */
+}
+
+/* Product grid: Already uses auto-fit, but we refine the gaps */
+.shopcategory-products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Default 4 columns */
+  gap: 40px 20px; /* Reduced vertical gap from 80px */
+  margin-top: 20px;
+}
+
+.shopcategory-loadmore {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 60px auto;
+  width: 200px;
+  height: 50px;
+  border-radius: 75px;
+  background: #ededed;
+  color: #787878;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #e0e0e0;
+}
+
+/* --- Responsive Breakpoints --- */
+
+@media (max-width: 1200px) {
+  .shopcategory-products {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for smaller desktops */
+  }
+}
+
+@media (max-width: 800px) {
+  .shopcategory-products {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+    gap: 30px 15px;
+  }
+  
+  .shopcategory-banner {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .shopcategory-indexSort {
+    flex-direction: column; /* Stack "Showing 1-12" and "Sort by" */
+    align-items: flex-start;
+  }
+
+  .shopcategory-indexSort p {
+    font-size: 14px;
+  }
+
+  .shopcategory-sort {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .shopcategory-products {
+    /* 2 columns is usually better for shop visibility on mobile than 1 */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 20px 10px;
+  }
+
+  .shopcategory-loadmore {
+    width: 160px;
+    height: 40px;
+    font-size: 14px;
+  }
+}
